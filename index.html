@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Digital Products Profit Bundle — $27</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --dark: #0a0c14;
+      --navy: #0f1525;
+      --gold: #c9a84c;
+      --gold-light: #e8c96a;
+      --white: #f5f5f0;
+      --grey: #8a8a9a;
+      --card-bg: #131929;
+      --border: rgba(201, 168, 76, 0.2);
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: 'Georgia', serif;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .logo { font-size: 14px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; font-family: sans-serif; }
+    nav .cta-nav {
+      background: var(--gold);
+      color: var(--dark);
+      font-family: sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 20px;
+      text-decoration: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    nav .cta-nav:hover { background: var(--gold-light); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('images/sales-hero-office.png');
+      background-size: cover;
+      background-position: center 30%;
+      filter: brightness(0.25);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      font-family: sans-serif;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 62px);
+      font-weight: normal;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      color: var(--white);
+    }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 20px);
+      color: #bbb;
+      margin-bottom: 40px;
+      max-width: 580px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--dark);
+      font-family: sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 18px 40px;
+      text-decoration: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-secondary {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: sans-serif;
+      font-size: 14px;
+      padding: 18px 32px;
+      text-decoration: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: var(--gold); color: var(--dark); }
+    .hero-proof {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .proof-stat { text-align: center; }
+    .proof-stat .num { font-size: 28px; color: var(--gold); }
+    .proof-stat .label { font-family: sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); }
+
+    /* ── SECTION WRAPPER ── */
+    .section { padding: 80px 24px; max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-family: sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .section h2 {
+      font-size: clamp(26px, 3.5vw, 44px);
+      font-weight: normal;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+    .section .lead {
+      font-size: 18px;
+      color: #bbb;
+      max-width: 640px;
+      margin-bottom: 48px;
+    }
+
+    /* ── PROBLEM ── */
+    .problem-section { background: var(--navy); }
+    .problem-inner { padding: 80px 24px; max-width: 800px; margin: 0 auto; text-align: center; }
+    .problem-inner blockquote {
+      font-size: clamp(20px, 3vw, 32px);
+      line-height: 1.4;
+      color: var(--white);
+      border-left: 3px solid var(--gold);
+      padding-left: 32px;
+      text-align: left;
+      margin: 40px 0;
+    }
+    .problem-inner blockquote em { color: var(--gold); font-style: normal; }
+
+    /* ── GUIDES GRID ── */
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2px;
+      margin-top: 48px;
+    }
+    .guide-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .guide-card:hover { border-color: var(--gold); }
+    .guide-card img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.9);
+      transition: filter 0.3s;
+    }
+    .guide-card:hover img { filter: brightness(1); }
+    .guide-card-body { padding: 24px; }
+    .guide-number {
+      font-family: sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .guide-card-body h3 { font-size: 18px; font-weight: normal; margin-bottom: 12px; }
+    .guide-card-body ul {
+      list-style: none;
+      font-family: sans-serif;
+      font-size: 13px;
+      color: #aaa;
+      line-height: 1.8;
+    }
+    .guide-card-body ul li::before { content: "→ "; color: var(--gold); }
+
+    /* ── BUNDLE HERO IMAGE ── */
+    .bundle-hero-img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* ── PROOF STRIP ── */
+    .proof-strip {
+      background: var(--gold);
+      padding: 20px 24px;
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+    .proof-strip-item {
+      text-align: center;
+      color: var(--dark);
+    }
+    .proof-strip-item .big { font-size: 28px; font-weight: bold; font-family: sans-serif; }
+    .proof-strip-item .small { font-size: 12px; font-family: sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ── WHO IT'S FOR ── */
+    .for-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1px;
+      margin-top: 48px;
+    }
+    .for-card {
+      background: var(--card-bg);
+      padding: 32px;
+      border: 1px solid var(--border);
+    }
+    .for-card .check { font-size: 20px; margin-bottom: 12px; }
+    .for-card p { font-family: sans-serif; font-size: 14px; color: #bbb; line-height: 1.6; }
+
+    /* ── LIFESTYLE IMAGE ── */
+    .lifestyle-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 480px;
+      overflow: hidden;
+    }
+    .lifestyle-split img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lifestyle-split .split-text {
+      background: var(--navy);
+      padding: 60px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .lifestyle-split .split-text h2 {
+      font-size: clamp(24px, 2.5vw, 38px);
+      font-weight: normal;
+      margin-bottom: 24px;
+    }
+    .lifestyle-split .split-text h2 em { color: var(--gold); font-style: normal; }
+    .lifestyle-split .split-text p { font-size: 16px; color: #bbb; margin-bottom: 16px; font-family: sans-serif; }
+
+    /* ── PRICING ── */
+    .pricing-section { background: var(--navy); }
+    .pricing-inner { padding: 80px 24px; max-width: 900px; margin: 0 auto; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 48px;
+    }
+    .pricing-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 40px;
+      position: relative;
+    }
+    .pricing-card.featured { border-color: var(--gold); }
+    .pricing-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--dark);
+      font-family: sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 16px;
+    }
+    .pricing-card .tier-name {
+      font-family: sans-serif;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .pricing-card .price {
+      font-size: 52px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .pricing-card .price .old {
+      font-size: 20px;
+      color: var(--grey);
+      text-decoration: line-through;
+      margin-right: 8px;
+    }
+    .pricing-card .price-sub {
+      font-family: sans-serif;
+      font-size: 13px;
+      color: var(--grey);
+      margin-bottom: 32px;
+    }
+    .pricing-card ul {
+      list-style: none;
+      font-family: sans-serif;
+      font-size: 14px;
+      color: #bbb;
+      line-height: 2;
+      margin-bottom: 32px;
+    }
+    .pricing-card ul li::before { content: "✓ "; color: var(--gold); }
+
+    /* ── FAQ ── */
+    .faq-list { margin-top: 48px; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0;
+    }
+    .faq-item h4 { font-size: 18px; font-weight: normal; margin-bottom: 12px; color: var(--white); }
+    .faq-item p { font-family: sans-serif; font-size: 14px; color: #bbb; line-height: 1.8; }
+
+    /* ── FOOTER CTA ── */
+    .footer-cta {
+      position: relative;
+      overflow: hidden;
+      padding: 100px 24px;
+      text-align: center;
+    }
+    .footer-cta-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('images/ad-phone-flatlay.png');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.15);
+    }
+    .footer-cta-content { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; }
+    .footer-cta h2 {
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: normal;
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+    .footer-cta h2 em { color: var(--gold); font-style: normal; }
+    .footer-cta p { font-size: 18px; color: #bbb; margin-bottom: 40px; font-family: sans-serif; }
+    .footer-cta .guarantee {
+      margin-top: 24px;
+      font-family: sans-serif;
+      font-size: 13px;
+      color: var(--grey);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050709;
+      padding: 32px 24px;
+      text-align: center;
+      font-family: sans-serif;
+      font-size: 12px;
+      color: var(--grey);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .lifestyle-split { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .hero-proof { gap: 24px; }
+      .proof-strip { gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">The Digital Products Profit Bundle</span>
+  <a href="https://gumroad.com" class="cta-nav">Get Instant Access — $27</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Validated by 847 Active Facebook Ads · May 2026</p>
+    <h1>Build a Passive Income Business Selling Digital Products — <em>Without Showing Your Face</em></h1>
+    <p class="hero-sub">5 battle-tested guides covering niche research, product creation, Etsy SEO, pricing psychology, and scaling to $500/month and beyond.</p>
+    <div class="hero-cta-group">
+      <a href="https://gumroad.com" class="btn-primary">Get All 5 Guides — $27 →</a>
+      <a href="#guides" class="btn-secondary">See What's Inside</a>
+    </div>
+    <div class="hero-proof">
+      <div class="proof-stat">
+        <div class="num">847</div>
+        <div class="label">Active Ads Analyzed</div>
+      </div>
+      <div class="proof-stat">
+        <div class="num">150K+</div>
+        <div class="label">Real Etsy Sales Studied</div>
+      </div>
+      <div class="proof-stat">
+        <div class="num">21 Mo</div>
+        <div class="label">Longest Ad Observed</div>
+      </div>
+      <div class="proof-stat">
+        <div class="num">5</div>
+        <div class="label">Comprehensive Guides</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF STRIP -->
+<div class="proof-strip">
+  <div class="proof-strip-item">
+    <div class="big">$27</div>
+    <div class="small">One-Time · No Subscription</div>
+  </div>
+  <div class="proof-strip-item">
+    <div class="big">PDF</div>
+    <div class="small">Instant Download</div>
+  </div>
+  <div class="proof-strip-item">
+    <div class="big">7-Day</div>
+    <div class="small">Money-Back Guarantee</div>
+  </div>
+  <div class="proof-strip-item">
+    <div class="big">PLR</div>
+    <div class="small">Resell Rights Available</div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem-section">
+  <div class="problem-inner">
+    <p class="section-label">The Real Problem</p>
+    <h2>You've watched the videos. You've read the free PDFs. You still haven't launched.</h2>
+    <blockquote>
+      "The problem isn't information. It's the <em>specific, actionable framework</em> that fills the gap between 'I want to do this' and 'I'm making $500/month.'"
+    </blockquote>
+    <p style="color: #bbb; font-family: sans-serif;">Most advice tells you to "find a niche" and "make something people want." Nobody tells you which niche, how to validate it in 30 minutes, and exactly what steps to take the day you launch. That's what these 5 guides deliver.</p>
+  </div>
+</section>
+
+<!-- BUNDLE HERO IMAGE -->
+<img src="images/hero-bundle.png" alt="The Digital Products Profit Bundle" class="bundle-hero-img">
+
+<!-- GUIDES -->
+<section id="guides">
+  <div class="section">
+    <p class="section-label">What's Inside</p>
+    <h2>5 Comprehensive Guides — Everything You Need</h2>
+    <p class="lead">Each guide is built on real data: ad library research, documented seller case studies, and confirmed Etsy keyword data from eRank.</p>
+    <div class="guides-grid">
+
+      <div class="guide-card">
+        <img src="images/guide-1-niche.png" alt="Niche Research Mastery">
+        <div class="guide-card-body">
+          <p class="guide-number">Guide 01 · ~30 pages</p>
+          <h3>Niche Research Mastery</h3>
+          <ul>
+            <li>3-ingredient profitability formula</li>
+            <li>47 validated niches (graded by evidence)</li>
+            <li>30-minute validation process</li>
+            <li>18-point Niche Evaluation Scorecard</li>
+            <li>5 research sources, step by step</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <img src="images/guide-2-creation.png" alt="Digital Product Creation Blueprint">
+        <div class="guide-card-body">
+          <p class="guide-number">Guide 02 · ~35 pages</p>
+          <h3>Digital Product Creation Blueprint</h3>
+          <ul>
+            <li>6-step framework using free tools only</li>
+            <li>Blueprints: planner, tracker, ebook, template</li>
+            <li>Canva + Google Sheets walkthroughs</li>
+            <li>7-Day Build Plan</li>
+            <li>Quality checklist before you upload</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <img src="images/guide-3-launch.png" alt="Platform Launch Playbook">
+        <div class="guide-card-body">
+          <p class="guide-number">Guide 03 · ~30 pages</p>
+          <h3>Platform Launch Playbook</h3>
+          <ul>
+            <li>Complete Etsy SEO: title, all 13 tags, description</li>
+            <li>72-hour new listing boost strategy</li>
+            <li>7-day launch plan: day by day</li>
+            <li>Pinterest for 2–3 years of free traffic</li>
+            <li>Facebook group post format that converts</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <img src="images/guide-4-pricing.png" alt="Pricing & Revenue Stacking">
+        <div class="guide-card-body">
+          <p class="guide-number">Guide 04 · ~25 pages</p>
+          <h3>Pricing &amp; Revenue Stacking</h3>
+          <ul>
+            <li>Price-quality psychology (why higher = more sales)</li>
+            <li>Revenue Stack: product → bundle → PLR → upsells</li>
+            <li>Copy-paste PLR license template</li>
+            <li>Realistic revenue scenarios (real data)</li>
+            <li>A/B price testing method</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <img src="images/guide-5-scale.png" alt="Scale to $5K/Month Roadmap">
+        <div class="guide-card-body">
+          <p class="guide-number">Guide 05 · ~30 pages</p>
+          <h3>Scale to $5K/Month Roadmap</h3>
+          <ul>
+            <li>Lead magnet → 1,000-person buyer email list</li>
+            <li>5-email welcome sequence (copy-paste)</li>
+            <li>Facebook Ads: the 21-month proven format</li>
+            <li>6 automation systems</li>
+            <li>12-week sprint plan with milestones</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LIFESTYLE SPLIT -->
+<div class="lifestyle-split">
+  <img src="images/ad-lifestyle-vertical.png" alt="Work from anywhere lifestyle">
+  <div class="split-text">
+    <p class="section-label" style="margin-bottom: 16px;">The Model</p>
+    <h2>Zero inventory. Zero shipping. <em>Zero face required.</em></h2>
+    <p>The digital product sellers making $3,000–$5,000/month on Etsy and Gumroad are mostly anonymous. No face. No followers. No personal brand.</p>
+    <p>Their products rank in Etsy search. Buyers find them. They download. Revenue comes in.</p>
+    <p>The whole model runs on keyword SEO, not personality.</p>
+    <a href="https://gumroad.com" class="btn-primary" style="align-self: flex-start; margin-top: 16px;">Get the Bundle — $27 →</a>
+  </div>
+</div>
+
+<!-- WHO IT'S FOR -->
+<section>
+  <div class="section">
+    <p class="section-label">Is This For You?</p>
+    <h2>Who Gets Results With This</h2>
+    <div class="for-grid">
+      <div class="for-card">
+        <div class="check">✅</div>
+        <p>You want a passive income stream that doesn't require showing your face or building a social media audience</p>
+      </div>
+      <div class="for-card">
+        <div class="check">✅</div>
+        <p>You have 1–2 hours/day to build something real over the next 2–3 months</p>
+      </div>
+      <div class="for-card">
+        <div class="check">✅</div>
+        <p>You want a business with real data behind it — not theory, not inspiration</p>
+      </div>
+      <div class="for-card">
+        <div class="check">✅</div>
+        <p>You're willing to accept that month 1 will be slow, and month 6 will look very different</p>
+      </div>
+      <div class="for-card">
+        <div class="check">❌</div>
+        <p>You're looking for "$10K in 30 days" results — that's not what the real data shows</p>
+      </div>
+      <div class="for-card">
+        <div class="check">❌</div>
+        <p>You want someone else to do everything for you — this requires 20–30 hours upfront work</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section">
+  <div class="pricing-inner">
+    <p class="section-label">Pricing</p>
+    <h2>Two Ways to Get the Bundle</h2>
+    <div class="pricing-grid">
+
+      <div class="pricing-card">
+        <p class="tier-name">Personal Use</p>
+        <div class="price"><span class="old">$45</span>$27</div>
+        <p class="price-sub">One-time · Instant PDF download</p>
+        <ul>
+          <li>All 5 guides (150+ pages)</li>
+          <li>Niche Research Mastery</li>
+          <li>Product Creation Blueprint</li>
+          <li>Platform Launch Playbook</li>
+          <li>Pricing &amp; Revenue Stacking</li>
+          <li>Scale to $5K/Month Roadmap</li>
+          <li>7-day money-back guarantee</li>
+        </ul>
+        <a href="https://gumroad.com" class="btn-primary" style="display:block; text-align:center;">Get Instant Access →</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most Popular</div>
+        <p class="tier-name">Full Bundle + PLR Rights</p>
+        <div class="price"><span class="old">$92</span>$47</div>
+        <p class="price-sub">One-time · Instant download + resell license</p>
+        <ul>
+          <li>Everything in Personal Use</li>
+          <li>Full Private Label Rights</li>
+          <li>Rebrand &amp; resell as your own</li>
+          <li>Keep 100% of revenue</li>
+          <li>Copy-paste PLR license included</li>
+          <li>Sales page copy included</li>
+          <li>7-day money-back guarantee</li>
+        </ul>
+        <a href="https://gumroad.com" class="btn-primary" style="display:block; text-align:center;">Get PLR Bundle →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="section">
+    <p class="section-label">Questions</p>
+    <h2>Frequently Asked</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h4>Is this for complete beginners?</h4>
+        <p>Yes. Assumes basic computer literacy and willingness to learn Canva (which takes an afternoon). No design experience, no coding, no existing audience required.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How long until I make money?</h4>
+        <p>Etsy SEO takes 4–8 weeks to index. First sale typically happens in 2–6 weeks with the launch plan. Real seller data shows $100–$200/month by month 4–6. $500+/month is realistic by month 8–12 with consistent effort and multiple products. Anyone promising $5K/month in 90 days is not being honest with you.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Do I need to pay for tools?</h4>
+        <p>Core tools — Canva (free), Google Sheets (free), Etsy ($0.20/listing), Gumroad (% fee only) — are all free or near-free. Optional paid tools are marked as optional throughout.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What is PLR and can I really resell this?</h4>
+        <p>PLR (Private Label Rights) means you can rebrand the guides with your own name and logo and sell them as your own product. You keep 100% of your sales revenue. The $47 PLR tier includes the license and everything you need to list it on Gumroad or Etsy within hours.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What format are the guides?</h4>
+        <p>PDF files, instantly downloadable after purchase. Compatible with every PDF reader on every device. Print or read digitally.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What's the refund policy?</h4>
+        <p>7-day money-back guarantee. No questions asked. If you complete the niche research in Guide 1 and don't feel you have actionable direction, email for a full refund.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <div class="footer-cta-bg"></div>
+  <div class="footer-cta-content">
+    <h2>The barrier isn't the business model. It's knowing <em>what to make, for whom, and how to get found.</em></h2>
+    <p>These 5 guides solve all three.</p>
+    <a href="https://gumroad.com" class="btn-primary">Get Instant Access — $27 →</a>
+    <p class="guarantee">or $47 with full PLR resell rights · 7-day money-back guarantee · instant PDF download</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 The Digital Products Profit Bundle · All rights reserved for personal use tier · Full resell rights with PLR purchase</p>
+</footer>
+
+</body>
+</html>
